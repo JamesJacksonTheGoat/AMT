@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SICTC Advanced Manufacturing Final Prep</title>
+<style>
+:root{--panel:#19263a;--panel2:#22334d;--text:#eef4ff;--muted:#a9b8ce;--accent:#54c7a5;--accent2:#6ea8fe;--bad:#ff7777;--line:#344761}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#0d1726,#14243a);color:var(--text);font:16px/1.5 Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:8px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 12px 30px #0003}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+select,button{font:inherit;border-radius:10px;padding:12px 15px;border:1px solid var(--line)}
+select{background:var(--panel2);color:var(--text);width:100%}
+button{cursor:pointer;font-weight:bold;background:var(--accent);color:#08251d;border:0}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row button{flex:1}
+.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#29445d;color:#cde5ff;font-size:.85rem}
+.progress{height:9px;background:#0d1726;border-radius:99px;overflow:hidden;margin:14px 0}
+.bar{height:100%;background:var(--accent);width:0;transition:width .2s}
+.question{font-size:1.2rem;font-weight:bold;margin:12px 0 18px}
+.answers{display:grid;gap:10px}
+.answer{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);font-weight:normal}
+.answer:hover{border-color:var(--accent2)}
+.answer.correct{border-color:var(--accent);background:#174638}
+.answer.wrong{border-color:var(--bad);background:#512b37}
+.letter{font-weight:bold;color:var(--accent);min-width:22px}
+.muted{color:var(--muted)}
+.hidden{display:none!important}
+.feedback{margin-top:16px;padding:14px;border-radius:10px;background:#102b2b;border:1px solid #276653}
+.feedback.bad{background:#38232b;border-color:#78404c}
+.small{font-size:.9rem}
+.score{font-size:2.2rem;font-weight:bold;color:var(--accent)}
+.topicgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:9px}
+.topic{background:var(--panel2);padding:10px;border-radius:9px;color:#d7e4f5}
+footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:25px}
+</style>
+</head>
+
+<body>
+<main>
+ <div class="top">
+  <span class="pill">SICTC • Advanced Manufacturing</span>
+  <span class="pill">40-question practice final</span>
+ </div>
+
+ <h1>Advanced Manufacturing Final Prep</h1>
+ <p class="sub">Practice workplace safety, electrical basics, Ohm’s law, circuits, logic, relays, ladder diagrams, tools, and measurement.</p>
+
+ <section id="start" class="panel">
+  <h2>Set up your practice test</h2>
+  <p class="muted">Each attempt creates a new set of questions and shuffles the answer choices. The test has 40 multiple-choice questions, including 4 electrical math questions.</p>
+
+  <label for="difficulty">Choose difficulty</label>
+  <select id="difficulty">
+   <option value="easy">Easy — definitions and basic facts</option>
+   <option value="medium" selected>Medium — exam-style questions</option>
+   <option value="hard">Hard — applications and trickier wording</option>
+  </select>
+
+  <div class="row" style="margin-top:18px">
+   <button id="startBtn">Start 40-question test</button>
+  </div>
+
+  <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+  <h3>Topics included</h3>
+  <div class="topicgrid">
+   <div class="topic">Workplace safety & PPE</div>
+   <div class="topic">OSHA, NFPA, ANSI, NEMA, UL, ISO, NIOSH</div>
+   <div class="topic">Voltage, current & resistance</div>
+   <div class="topic">Ohm’s law & electrical power</div>
+   <div class="topic">Series, parallel & short circuits</div>
+   <div class="topic">Fuses & circuit breakers</div>
+   <div class="topic">AND, OR, NOT, NAND, NOR, MEMORY</div>
+   <div class="topic">Relays, switches & electromagnets</div>
+   <div class="topic">Ladder diagrams & limit switches</div>
+   <div class="topic">Measurement & resistor color codes</div>
+  </div>
+ </section>
+
+ <section id="quiz" class="panel hidden">
+  <div class="top">
+   <span class="pill" id="difficultyTag">MEDIUM</span>
+   <span class="muted" id="counter">Question 1 of 40</span>
+  </div>
+
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="muted small" id="topic"></div>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <div id="feedback" class="feedback hidden"></div>
+
+  <div class="row" style="margin-top:18px">
+   <button id="nextBtn" disabled>Next question</button>
+   <button id="quitBtn" class="secondary">End test</button>
+  </div>
+ </section>
+
+ <section id="results" class="panel hidden">
+  <h2>Practice test complete</h2>
+  <div class="score" id="score"></div>
+  <p id="resultText" class="muted"></p>
+  <div id="review"></div>
+
+  <div class="row" style="margin-top:20px">
+   <button id="againBtn">Take a new test</button>
+   <button id="homeBtn" class="secondary">Change difficulty</button>
+  </div>
+ </section>
+
+ <footer>Study tool made from your SICTC class notes. Use your teacher’s diagrams and class wording if they differ.</footer>
+</main>
+
+<script>
+const bank = {
+easy: [
+["PPE stands for what?","Workplace safety","Personal Protective Equipment","Power Protection Equipment","Personal Prevention Electronics","Primary Protective Energy",0,"PPE is the clothing and equipment worn to reduce the chance of injury."],
+["What does PPE do?","Workplace safety","It guarantees no injuries","It reduces the potential for injury","It replaces safe work practices","It removes every workplace hazard",1,"PPE reduces potential injury; safe work practices are still necessary."],
+["Which item protects your hearing?","Workplace safety","Hard hat","Safety shoes","Earplugs","Face shield",2,"Earplugs and earmuffs protect hearing from hazardous noise."],
+["Which organization is mainly associated with workplace safety regulations?","Safety organizations","NEMA","OSHA","UL","ISO",1,"OSHA is the Occupational Safety and Health Administration."],
+["What does SDS stand for?","Workplace safety","Safety Data Sheet","Standard Device Setup","Safe Design System","Safety Direction Sign",0,"SDS means Safety Data Sheet and provides information about chemicals."],
+["What is the purpose of lockout/tagout?","Workplace safety","To label finished products","To prevent unexpected release or startup of hazardous energy","To improve measurement accuracy","To protect hearing",1,"Lockout/tagout helps control hazardous energy during servicing."],
+["What is voltage measured in?","Electrical basics","Amperes","Ohms","Watts","Volts",3,"Voltage is measured in volts (V)."],
+["What is current measured in?","Electrical basics","Amperes","Ohms","Volts","Horsepower",0,"Current is measured in amperes (A)."],
+["What is resistance measured in?","Electrical basics","Watts","Ohms","Volts","Amperes",1,"Resistance is measured in ohms (Ω)."],
+["What does DC stand for?","Electrical basics","Direct Current","Double Current","Digital Circuit","Directional Conductor",0,"DC means Direct Current; it flows in one direction."],
+["What does AC stand for?","Electrical basics","Automatic Circuit","Alternating Current","Applied Conductor","Active Charge",1,"AC means Alternating Current; its direction periodically reverses."],
+["What is an open circuit?","Circuits","A complete path","A path with multiple branches","An incomplete path where current does not flow","A path with no resistance",2,"An open circuit has an incomplete path, so current does not flow."],
+["What is a closed circuit?","Circuits","A complete path that allows current to flow","A broken path","A circuit with no power source","An unintended low-resistance path",0,"A closed circuit provides a complete path for current."],
+["How many paths does a series circuit have?","Circuits","Two or more","One","No paths","It changes constantly",1,"A series circuit has one path for current."],
+["How many paths can a parallel circuit have?","Circuits","Only one","No paths","Multiple paths","Exactly two only",2,"A parallel circuit has multiple branches for current."],
+["What happens when one component opens in a simple series circuit?","Circuits","The entire path is interrupted","The other components keep operating normally","Resistance becomes zero","Current increases without limit",0,"One break interrupts the only current path in a series circuit."],
+["What does a fuse do when excessive current flows?","Circuit protection","It melts and opens the circuit","It stores extra current","It increases voltage","It closes the circuit",0,"A fuse contains an element that melts to interrupt excessive current."],
+["What does a circuit breaker do?","Circuit protection","It melts permanently","It trips to interrupt excessive current","It measures resistance","It converts AC to DC",1,"A breaker trips open when current becomes excessive; it can generally be reset after the issue is corrected."],
+["Which logic element needs both inputs to be on for the output to be on?","Logic elements","OR","NOT","AND","NOR",2,"AND requires both inputs to be on."],
+["Which logic element allows either input to turn the output on?","Logic elements","OR","AND","NAND","NOT",0,"OR is on when at least one input is on."],
+["What does NOT logic do?","Logic elements","Adds two inputs","Reverses the input state","Stores energy","Delays a motor",1,"NOT reverses the input state."],
+["What does MEMORY logic do?","Logic elements","Keeps a circuit energized after the starting input is removed","Makes current flow in both directions","Stops all outputs","Measures voltage",0,"Memory logic uses a relay/holding contact to keep the circuit energized."],
+["What does NO mean for a switch?","Switches","Normally Open","No Output","Neutral Operation","Normally On",0,"Normally open contacts are open in their normal, unpressed state."],
+["What does NC mean for a switch?","Switches","New Contact","Normally Closed","No Current","Normally Connected",1,"Normally closed contacts are closed in their normal, unpressed state."],
+["What is a relay?","Relays","A measuring instrument","An electrically operated switch","A type of fuse","A protective shoe",1,"A relay uses an electrical coil and contacts to operate as a switch."],
+["What does a solenoid commonly create?","Electromagnetism","Rotational motion","Linear motion","Sound only","Electrical resistance",1,"A solenoid is commonly used to create linear motion."],
+["What does an electric motor create?","Electromagnetism","Rotational motion","A chemical reaction","A measurement chart","A safety barrier",0,"A motor converts electrical energy into rotational motion."],
+["What happens when like magnetic poles are brought together?","Magnetism","They attract","They repel","They lose all magnetism","They become neutral",1,"Like poles repel; opposite poles attract."],
+["What creates an electromagnet?","Magnetism","Current flowing through a conductor","A fuse melting","A ladder diagram","A safety harness",0,"Electric current through a conductor creates a magnetic field."],
+["What is a ladder diagram used to show?","Ladder diagrams","The control circuit in an orderly way","Only the physical location of every wire","The building floor plan","A list of PPE",0,"Ladder diagrams show control circuit inputs and outputs, not necessarily actual wiring."],
+["What is a rung?","Ladder diagrams","A horizontal section of a ladder diagram","A fuse rating","A relay coil","A type of conductor",0,"Each horizontal line in a ladder diagram is a rung."],
+["What does a limit switch commonly detect?","Control devices","A machine position or movement","Air temperature only","Voltage supply frequency","PPE damage",0,"Limit switches help detect position and sequence machine operations."],
+["What is a time-delay relay used for?","Control devices","To delay an electrical operation","To measure current","To stop magnetic fields","To increase wire size",0,"A time-delay relay delays an operation for a set period."],
+["What is calibration?","Measurement","Adjusting a measuring tool to better match the true value","Making measurements less consistent","Changing a product's tolerance","Drawing a histogram",0,"Calibration helps improve measurement accuracy."],
+["What is accuracy?","Measurement","How close a measurement is to the true value","How close repeated measurements are to one another","The number of measurements","The acceptable range",0,"Accuracy is closeness to the true value."],
+["What is precision?","Measurement","Closeness to the true value only","How close repeated measurements are to one another","The size of a tool","The amount of voltage",1,"Precision describes consistency among repeated measurements."],
+["What does kilo (k) mean?","Metric prefixes","One thousand","One million","One thousandth","One millionth",0,"Kilo means 1,000."],
+["What does milli (m) mean?","Metric prefixes","One hundred","One thousand","One thousandth","One million",2,"Milli means 0.001, or one-thousandth."],
+["What does a resistor do in a circuit?","Electrical basics","Limits/opposes current flow","Creates an open circuit every time","Stores magnetic poles","Measures power",0,"Resistance opposes the flow of current."],
+["Which PPE is generally used to protect feet in industrial work?","Workplace safety","Safety shoes","Earplugs","Face shield","Respirator",0,"Safety shoes provide foot protection; the needed rating depends on the work environment."]
+],
+
+medium: [
+["A worker is exposed to flying particles while using a tool. What protection is required?","Workplace safety","Safety glasses or suitable eye/face protection","Earplugs only","A knee pad","A cotton hat",0,"Eye protection is needed when workers may be exposed to flying particles."],
+["Which organization is the National Fire Protection Association?","Safety organizations","ANSI","NFPA","NEMA","NIOSH",1,"NFPA stands for National Fire Protection Association."],
+["Which organization is the American National Standards Institute?","Safety organizations","UL","ISO","ANSI","OSHA",2,"ANSI stands for American National Standards Institute."],
+["Which organization is the National Electrical Manufacturers Association?","Safety organizations","NEMA","NFPA","NIOSH","UL",0,"NEMA stands for National Electrical Manufacturers Association."],
+["Which organization is associated with product safety testing and certification?","Safety organizations","UL","OSHA","NEMA","ISO",0,"UL stands for Underwriters Laboratories."],
+["What does ISO stand for?","Safety organizations","International Safety Office","Industrial Standards Organization","International Organization for Standardization","Institute of Safety Operations",2,"ISO is the International Organization for Standardization."],
+["Which organization is the National Institute for Occupational Safety and Health?","Safety organizations","NIOSH","NEMA","NFPA","ANSI",0,"NIOSH is the National Institute for Occupational Safety and Health."],
+["If resistance stays constant and voltage increases, what happens to current?","Electrical basics","Current decreases","Current increases","Current becomes zero","Resistance doubles",1,"Current is directly proportional to voltage when resistance stays constant."],
+["If voltage stays constant and resistance increases, what happens to current?","Electrical basics","Current increases","Current decreases","Voltage doubles","Current stays exactly the same",1,"Current is inversely proportional to resistance."],
+["Which statement about electrons in an energized circuit matches your notes?","Electrical basics","They move from positive to negative","They move from negative to positive","They do not move","They move only in a circle inside a battery",1,"Your notes describe electron movement from negative to positive."],
+["Which statement describes a parallel circuit?","Circuits","The same current must flow through every branch","It has multiple paths and current splits between branches","One open branch always stops every branch","Its total resistance is always the sum of branch resistances",1,"Parallel circuits have multiple paths; current divides among branches."],
+["In a parallel circuit, total current is found by:","Circuits","Adding the branch currents","Subtracting branch currents","Multiplying all branch currents","Dividing voltage by the number of branches",0,"Total current equals the sum of the branch currents: IT = I1 + I2 + I3."],
+["Which formula gives total resistance for resistors in series?","Circuits","1/RT = 1/R1 + 1/R2","RT = R1 + R2 + R3","RT = E × I","RT = I/E",1,"Series resistances add directly."],
+["What is a short circuit?","Circuits","An incomplete path","An unintended low-resistance path that can cause excessive current","A circuit with several normal branches","A circuit with a correctly sized resistor",1,"A short circuit creates an unintended low-resistance path and can cause damaging current."],
+["Why are fuses and circuit breakers used?","Circuit protection","To protect against excessive current","To increase current","To make a circuit parallel","To improve power factor",0,"They interrupt a circuit when current becomes excessive."],
+["Two NO switches are connected in series. Which logic function does this represent?","Logic elements","OR","AND","NOT","NOR",1,"Both NO switches must close for current to flow: AND."],
+["Two NO switches are connected in parallel. Which logic function does this represent?","Logic elements","AND","NOT","OR","NAND",2,"Either NO switch can complete the path: OR."],
+["Which logic function is the opposite of AND?","Logic elements","NAND","NOR","OR","MEMORY",0,"NAND is the inverse of AND."],
+["Which logic function is the opposite of OR?","Logic elements","AND","NOR","NOT","MEMORY",1,"NOR is the inverse of OR."],
+["In a normal, unenergized relay, what is the state of its contacts?","Relays","NO closed; NC open","NO open; NC closed","Both open","Both closed",1,"A relay is shown in its normal state: NO contacts open and NC contacts closed."],
+["What happens when a relay coil is energized?","Relays","Its magnetic field moves the armature and changes contact positions","The coil becomes a fuse","All contacts disappear","The relay changes AC into DC",0,"Current in the coil creates a magnetic field that moves the armature."],
+["What is a pole in relay/switch terminology?","Relays","An independent circuit in the switch","The number of seconds a relay waits","A normally closed contact only","The relay's power rating",0,"A pole refers to an independent circuit in the switch."],
+["What is a throw?","Relays","A wire number","A closed contact position, such as NO or NC","The coil voltage","A type of motor",1,"A throw describes a contact position/path."],
+["What is the main purpose of a limit switch in machine sequencing?","Control devices","To ensure a machine step/position is reached before another step starts","To protect workers from noise","To calculate resistance","To convert AC to DC",0,"Limit switches can ensure one process step is completed before the next begins."],
+["Which is one of the five ladder diagram rules from your notes?","Ladder diagrams","Show power motors on every control rung","Place only one load per rung","Do not label components","Number only the outputs",1,"Your notes say to label components, number conductors and rungs, show control devices, and use one load per rung."],
+["What does a power diagram show?","Ladder diagrams","The actual power connections/operation for power devices such as motors","Only the push-button names","The measurement histogram","The PPE requirements",0,"Power diagrams provide details about power devices controlled by the ladder circuit."],
+["What is the difference between a fuse and a resettable circuit breaker?","Circuit protection","A fuse melts; a breaker trips and can generally be reset","A breaker melts; a fuse resets","They both measure resistance","A fuse controls motor speed",0,"A fuse element melts; a breaker trips open."],
+["What is tolerance?","Measurement","The acceptable range of variation","The average of all measurements","The true value","The number of digits on a tool",0,"Tolerance is the acceptable range between the lowest and highest allowed values."],
+["What does a histogram represent?","Measurement","A distribution of measurements","A wiring diagram","A relay contact arrangement","A unit conversion",0,"A histogram shows how measurements are distributed."],
+["What does the gold band mean in a common four-band resistor code?","Resistor codes","The first digit is 5","A tolerance of ±5%","A multiplier of ×100","A tolerance of ±20%",1,"Gold indicates ±5% tolerance in the common color code."],
+["What number does green represent in the resistor color code?","Resistor codes","3","4","5","6",2,"Green represents 5."],
+["What is the value of yellow-violet-brown before tolerance?","Resistor codes","47 Ω","470 Ω","4,700 Ω","47,000 Ω",1,"Yellow = 4, violet = 7, and brown = ×10, so 47 × 10 = 470 Ω."],
+["Which factor can increase an electromagnet's strength?","Magnetism","Fewer coils","Less current","More coils","Moving coils farther apart",2,"More current, more coils, closer coils, and a suitable core can increase field strength."],
+["A buzzer uses electromagnetic action mainly to produce what?","Electromagnetism","Sound","Linear travel of a cylinder","Rotational torque","A measurement",0,"A buzzer vibrates an armature to produce sound."],
+["What is the main purpose of a selector switch?","Switches","To select between operating positions","To measure current","To protect a circuit from overload","To detect chemical exposure",0,"A selector switch lets an operator choose an operating position."],
+["What is the normal state of a push button when checking whether it is NO or NC?","Switches","When it is being pressed","When it is not being pressed","When the machine is unplugged only","When the relay is energized",1,"Normal means the button is not being pressed."],
+["Why should workers inspect PPE before use?","Workplace safety","To find damage or wear that could reduce protection","To make it look new","To increase its voltage rating","To avoid using the correct tool",0,"PPE should be checked for damage or wear before use."]
+],
+
+hard: [
+["A circuit's voltage remains at 24 V. Resistance changes from 6 Ω to 12 Ω. What happens to current?","Applied Ohm's law","It doubles from 4 A to 8 A","It drops from 4 A to 2 A","It stays at 4 A","It becomes 12 A",1,"Using I = E/R: 24/6 = 4 A, then 24/12 = 2 A."],
+["A device has 120 V across it and draws 0.5 A. What is its power?","Electrical math","60 W","120 W","240 W","0.24 W",0,"P = E × I = 120 × 0.5 = 60 W."],
+["A 48 V supply is connected to a 16 Ω load. What current flows?","Electrical math","0.33 A","3 A","16 A","64 A",1,"I = E/R = 48/16 = 3 A."],
+["A circuit draws 2 A through a 15 Ω resistance. What is the voltage?","Electrical math","7.5 V","13 V","17 V","30 V",3,"E = I × R = 2 × 15 = 30 V."],
+["A device uses 240 W at 24 V. What current does it draw?","Electrical math","0.1 A","10 A","216 A","264 A",1,"I = P/E = 240/24 = 10 A."],
+["A circuit has 3 A of current and 8 Ω resistance. What is its voltage?","Electrical math","11 V","24 V","5.33 V","2.67 V",1,"E = I × R = 3 × 8 = 24 V."],
+["Two resistors, 10 Ω and 20 Ω, are in series. What is total resistance?","Electrical math","6.67 Ω","10 Ω","30 Ω","200 Ω",2,"Series resistance adds: 10 + 20 = 30 Ω."],
+["A 100 Ω resistor has 10 V across it. What is current?","Electrical math","0.1 A","10 A","1,000 A","90 A",0,"I = E/R = 10/100 = 0.1 A."],
+["In a parallel circuit, one branch becomes open. What is usually true of the other branches?","Applied circuits","They can continue to operate","The entire circuit must stop","The supply voltage becomes zero","Every branch becomes a short",0,"Parallel branches have separate paths, so another branch can still operate."],
+["Why can a short circuit be dangerous to a circuit?","Applied circuits","It creates very high resistance","It can allow excessive current that damages conductors/components","It guarantees current is zero","It converts current to voltage",1,"The unintended low-resistance path can cause excessive current."],
+["A worker is servicing a machine with electrical and hydraulic energy sources. Which safety practice is most relevant?","Workplace safety","Lockout/tagout","Only wearing safety glasses","Using a histogram","Using a selector switch",0,"Lockout/tagout addresses hazardous energy, including electrical and hydraulic systems."],
+["A worker is exposed to molten metal splash. Which PPE category is specifically relevant?","Workplace safety","Eye/face protection","Hearing protection only","Knee pads only","A dust mask only",0,"Your notes list molten metals as a hazard requiring eye/face protection."],
+["A worker is using a tool at height. Which practice is in your notes?","Tool safety","Secure tools when working at heights","Leave tools loose for quick access","Assume tools are insulated","Remove eye protection",0,"Your notes say to secure tools when working at heights."],
+["Why should synthetic clothing such as nylon or polyester be avoided in some work environments according to your notes?","Protective clothing","It may be unsuitable for the hazards; natural fibers such as cotton/denim are generally preferred","It always creates more current","It is too heavy for all work","It prevents all movement",0,"Your notes advise avoiding/prohibiting some synthetic materials depending on the work environment."],
+["An AND control circuit uses two NO switches in series. Only the first switch is pressed. What happens to the output?","Logic application","It turns on because one input is enough","It stays off because both inputs are required","It flashes","It latches on",1,"AND needs both normally open switches closed."],
+["An OR circuit has two NO switches in parallel. The second switch is pressed while the first is not. What happens?","Logic application","The output can turn on","The output must stay off","The circuit becomes a NOT function","The fuse melts",0,"Either branch can complete the path in an OR arrangement."],
+["A NOT circuit uses one NC contact. What happens when the button is pressed?","Logic application","The contact opens and the output turns off","The contact closes and output turns on","The contact becomes a resistor","The relay coil changes voltage",0,"An NC contact opens when pressed, reversing the input condition."],
+["Which statement correctly describes NAND logic?","Logic application","Output is off only when both inputs are on","Output is on only when both inputs are off","Output is always on","Output follows only the first input",0,"NAND is the opposite of AND: it is low/off only when both inputs are on."],
+["Which statement correctly describes NOR logic?","Logic application","Output is on if either input is on","Output is on only when both inputs are off","Output is off only when both inputs are off","It stores a starting signal",1,"NOR is the opposite of OR: it is on only when both inputs are off."],
+["A start button is released, but the machine remains energized through a relay holding contact. What is this called?","Relay application","Seal-in/memory logic","Open-circuit protection","Calibration","A short circuit",0,"A seal-in circuit keeps the relay energized after the start button is released."],
+["A relay is not energized. What is the expected state of a NO contact?","Relay application","Closed","Open","Shorted","Not connected to the relay",1,"NO contacts are open in the normal, unenergized condition."],
+["A relay is energized. What happens to its NC contacts?","Relay application","They close","They open","They become a coil","They turn into a fuse",1,"When energized, NC contacts open and NO contacts close."],
+["Why are relay coils and contacts often shown on separate rungs?","Ladder diagrams","The ladder diagram represents the relay coil and its contacts in separate parts of the control circuit","The coil is not electrical","Contacts are power supplies","Rungs cannot contain inputs",0,"Your notes say relays are shown on their own rung and contacts on different rungs."],
+["Which statement about ladder diagrams is correct?","Ladder diagrams","They are always identical to the physical wiring layout","They show control circuit operation in an orderly format","They show only motors and cylinders","They do not use numbered rungs",1,"Ladder diagrams are a clear control-circuit representation, not wiring diagrams."],
+["A machine must finish moving to a position before clamping begins. Which device can help confirm the position?","Control devices","Limit switch","Fuse","Earplug","Resistor color band",0,"Limit switches can confirm a position and control the order of machine operations."],
+["A motor draws a temporary high current during startup. What device/function from your notes may help manage startup timing?","Control devices","Time-delay relay","Histogram","Safety harness","NC push button only",0,"Your notes describe time-delay relays as an application for motor startup."],
+["What is the relationship between precision and accuracy?","Measurement","They mean exactly the same thing","A measurement can be precise without being accurate","Accuracy means repeatability only","Precision means closeness to true value only",1,"Precision is repeatability; accuracy is closeness to the true value."],
+["Repeated measurements cluster tightly together but are far from the accepted true value. They are:","Measurement","Accurate but not precise","Precise but not accurate","Both accurate and precise","Neither measurable nor variable",1,"Tight grouping means precision, while distance from the true value means low accuracy."],
+["What is the purpose of calibration standards?","Measurement","To help determine true values when calibrating instruments","To increase electrical current","To choose PPE","To identify NO contacts",0,"Calibration standards are used to determine true values for comparison."],
+["What does tolerance describe for a manufactured part?","Measurement","The acceptable range of variation","The exact number of machine cycles","The average current","The magnetic field strength",0,"Tolerance is the allowed range between acceptable minimum and maximum values."],
+["What is the multiplier for a brown third band on a standard resistor?","Resistor codes","×1","×10","×100","×1,000",1,"Brown is digit 1 and the multiplier ×10 in the common code."],
+["A resistor is red-violet-yellow. What is its value before tolerance?","Resistor codes","27 Ω","270 Ω","27 kΩ","270 kΩ",3,"Red = 2, violet = 7, yellow multiplier = ×10,000, so 270,000 Ω = 270 kΩ."],
+["What does a silver tolerance band indicate in the common resistor code?","Resistor codes","±1%","±5%","±10%","±20%",2,"Silver commonly indicates ±10% tolerance."],
+["Which change would generally strengthen an electromagnet?","Magnetism","Decrease current and remove coils","Increase current and add coils","Spread coils farther apart and reduce current","Use fewer turns",1,"More current and more coils generally create a stronger magnetic field."],
+["What is the role of an armature in a relay?","Relays","It moves as the coil's magnetic field acts on it","It measures resistance","It melts during overload","It is the power supply",0,"The magnetic field moves the armature, changing the contact positions."],
+["A two-branch parallel circuit has branch currents of 1.2 A and 0.8 A. What is total current?","Applied circuits","0.4 A","1.0 A","2.0 A","2.4 A",2,"Parallel total current is the sum: 1.2 + 0.8 = 2.0 A."]
+]
+};
+
+let questions=[], index=0, score=0, selected=null, history=[], difficulty="medium";
+const $=id=>document.getElementById(id);
+
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function makeQuestion(q){
+ const opts=q.slice(2,6).map((t,i)=>({text:t,correct:i===q[6]}));
+ shuffle(opts);
+ return {
+  topic:q[1],
+  text:q[0],
+  opts,
+  explain:q[7],
+  answer:opts.findIndex(o=>o.correct)
+ };
+}
+
+const mathPool = [
+ ["A circuit has 12 V and 4 Ω. Find current.","Electrical math","2 A","3 A","8 A","48 A",1,"I = E/R = 12/4 = 3 A."],
+ ["A circuit has 3 A and 8 Ω. Find voltage.","Electrical math","11 V","24 V","5.33 V","2.67 V",1,"E = I × R = 3 × 8 = 24 V."],
+ ["A device uses 120 V and 2 A. Find power.","Electrical math","60 W","122 W","240 W","1,200 W",2,"P = E × I = 120 × 2 = 240 W."],
+ ["A device uses 240 W at 12 V. Find current.","Electrical math","2 A","12 A","20 A","2880 A",2,"I = P/E = 240/12 = 20 A."],
+ ["A circuit has 36 V and 6 Ω. Find current.","Electrical math","3 A","6 A","30 A","216 A",1,"I = E/R = 36/6 = 6 A."],
+ ["A circuit has 4 A and 9 Ω. Find voltage.","Electrical math","13 V","36 V","45 V","2.25 V",1,"E = I × R = 4 × 9 = 36 V."],
+ ["A device has 120 V and draws 0.5 A. Find power.","Electrical math","60 W","120 W","240 W","0.24 W",0,"P = E × I = 120 × 0.5 = 60 W."],
+ ["A circuit has 24 V and 8 Ω. Find current.","Electrical math","0.33 A","2 A","3 A","32 A",2,"I = E/R = 24/8 = 3 A."]
+];
+
+function start(){
+ difficulty=$("difficulty").value;
+
+ const regular=bank[difficulty].filter(q=>q[1]!=="Electrical math");
+ const backup=Object.keys(bank)
+  .filter(k=>k!==difficulty)
+  .flatMap(k=>bank[k].filter(q=>q[1]!=="Electrical math"));
+
+ let chosenRegular=shuffle([...regular]).slice(0,36);
+
+ if(chosenRegular.length<36){
+  const used=new Set(chosenRegular.map(q=>q[0]));
+  const extras=shuffle(backup.filter(q=>!used.has(q[0])))
+   .slice(0,36-chosenRegular.length);
+  chosenRegular=chosenRegular.concat(extras);
+ }
+
+ const chosenMath=shuffle([...mathPool]).slice(0,4);
+ questions=shuffle([...chosenMath,...chosenRegular]).map(makeQuestion);
+
+ index=0;
+ score=0;
+ history=[];
+ selected=null;
+
+ $("start").classList.add("hidden");
+ $("results").classList.add("hidden");
+ $("quiz").classList.remove("hidden");
+ $("difficultyTag").textContent=difficulty.toUpperCase();
+
+ render();
+}
+
+function render(){
+ const q=questions[index];
+ selected=null;
+
+ $("counter").textContent=`Question ${index+1} of ${questions.length}`;
+ $("bar").style.width=`${index/questions.length*100}%`;
+ $("topic").textContent=q.topic;
+ $("question").textContent=q.text;
+ $("answers").innerHTML="";
+ $("feedback").classList.add("hidden");
+ $("nextBtn").disabled=true;
+
+ q.opts.forEach((o,i)=>{
+  const b=document.createElement("button");
+  b.className="answer";
+  b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}.</span><span>${o.text}</span>`;
+  b.addEventListener("click",()=>choose(i));
+  $("answers").appendChild(b);
+ });
+
+ $("nextBtn").textContent=index===questions.length-1?"See results":"Next question";
+}
+
+function choose(i){
+ if(selected!==null)return;
+
+ selected=i;
+ const q=questions[index];
+ const correct=i===q.answer;
+
+ if(correct)score++;
+
+ [...$("answers").children].forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.answer)b.classList.add("correct");
+  else if(j===i)b.classList.add("wrong");
+ });
+
+ const f=$("feedback");
+ f.classList.remove("hidden");
+ f.classList.toggle("bad",!correct);
+ f.innerHTML=`<strong>${correct?"Correct!":"Not quite."}</strong> ${q.explain}`;
+
+ $("nextBtn").disabled=false;
+ history.push({q,chosen:i,correct});
+}
+
+function next(){
+ if(selected===null)return;
+
+ if(index<questions.length-1){
+  index++;
+  render();
+ }else{
+  finish();
+ }
+}
+
+function finish(){
+ $("quiz").classList.add("hidden");
+ $("results").classList.remove("hidden");
+
+ const pct=Math.round(score/questions.length*100);
+ $("score").textContent=`${score} / ${questions.length} (${pct}%)`;
+
+ $("resultText").textContent=
+  pct>=90
+  ?"Excellent work. Review the questions you missed and try another shuffled test."
+  :pct>=75
+  ?"Good progress. Review missed topics, then take another version."
+  :pct>=60
+  ?"You're building the basics. Focus on the explanations for missed questions and try again."
+  :"Use the review below to study the basics, then take another test.";
+
+ const missed=history.filter(h=>!h.correct);
+
+ $("review").innerHTML=missed.length
+  ?`<h3>Questions to review (${missed.length})</h3>`
+  :"<h3>You got every question correct!</h3>";
+
+ missed.forEach((h,n)=>{
+  const d=document.createElement("div");
+  d.className="panel";
+  d.style.padding="14px";
+  d.style.margin="10px 0";
+
+  d.innerHTML=`
+   <strong>${n+1}. ${h.q.text}</strong>
+   <p class="small muted">Your answer: ${h.q.opts[h.chosen].text}</p>
+   <p class="small"><strong>Correct answer:</strong> ${h.q.opts[h.q.answer].text}</p>
+   <p class="small muted">${h.q.explain}</p>
+  `;
+
+  $("review").appendChild(d);
+ });
+}
+
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",next);
+$("quitBtn").addEventListener("click",finish);
+$("againBtn").addEventListener("click",start);
+$("homeBtn").addEventListener("click",()=>{
+ $("results").classList.add("hidden");
+ $("start").classList.remove("hidden");
+});
+</script>
+</body>
+</html>
